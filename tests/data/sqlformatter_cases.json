@@ -1,0 +1,113 @@
+{
+  "sqls": [
+    "SELECT a, b, c FROM table1 WHERE a = 1 AND b = 2",
+    "select a from my_table join another_table on a.id = another_table.id where b = 'test' over (partition by c)",
+    "SELECT col1, col2, col3 FROM tbl",
+    "SELECT * FROM tbl WHERE a=1 AND b<=2",
+    "SELECT * FROM tbl WHERE a = 1 AND b = 2 OR c = 3",
+    "SELECT a.col1, b.col2 FROM tbl_a a INNER JOIN tbl_b b ON a.id = b.id LEFT OUTER JOIN tbl_c c ON a.id = c.id",
+    "SELECT a.col1, b.col2 FROM tbl_a a JOIN tbl_b b ON a.id = b.id",
+    "SELECT a.col1, j.col2 FROM tbl_a a JOIN tbl_b j ON a.id = j.id",
+    "SELECT col1, CASE val WHEN 1 THEN 'A' WHEN 2 THEN 'B' ELSE 'C' END as result FROM tbl",
+    "SELECT col1, (SELECT col2, CASE val WHEN 1 THEN 'Y' ELSE 'N' END FROM tbl_b) FROM tbl_a",
+    "SELECT CASE WHEN a = 1 AND b = 2 OR c = 3 THEN 'Y' ELSE 'N' END FROM tbl",
+    "WITH cte1 AS (SELECT a FROM t1), cte2 AS (SELECT b FROM t2) SELECT * FROM cte1 UNION SELECT * FROM cte2",
+    "SELECT employee_id AS emp_id, first_name AS fname, salary AS sal, (SELECT dept_name AS dname, loc_id AS lid FROM dept WHERE id = 1) AS dept_info FROM employees",
+    "SELECT employee_id emp_id, first_name AS fname FROM employees",
+    "SELECT * FROM tbl WHERE a != 1 AND b != 'X'",
+    "SET v := 1",
+    "SELECT * FROM t WHERE a <=> NULL",
+    "SELECT a << 2, b >> 1 FROM t",
+    "SELECT * FROM t WHERE a !< 1 AND b !> 10",
+    "SET @v += 1",
+    "SET @v -= 1",
+    "SET @v *= 1",
+    "SET @v /= 1",
+    "SET @v %= 1",
+    "SET @v &= 1",
+    "SET @v ^= 1",
+    "SET @v |= 1",
+    "SELECT * FROM t WHERE a = 1 && b = 2",
+    "SELECT 2**10 FROM dual",
+    "SELECT doc->'$.name', doc->>'$.age' FROM t",
+    "CALL proc(p1 => 1, p2 => 'x')",
+    "SELECT '42'::integer, price::numeric(10,2) FROM t",
+    "SELECT doc#>'{a,b}', doc#>>'{a,b}' FROM t",
+    "SELECT * FROM t WHERE a @> b AND c <@ d",
+    "SELECT * FROM t WHERE a ~* 'pat' AND b !~ 'x' AND c !~* 'y'",
+    "FOR i IN 1..10 LOOP NULL; END LOOP;",
+    "SELECT A.id, A.name, B.dept_name FROM Employee AS A INNER JOIN Department AS B ON A.dept_id = B.dept_id",
+    "SELECT A.id, B.name, C.grade FROM Employee AS A INNER JOIN Department AS B ON A.dept_id = B.dept_id LEFT OUTER JOIN Grade AS C ON A.grade_id = C.grade_id",
+    "SELECT A.id FROM Employee AS A INNER JOIN Department AS B ON A.dept_id = B.dept_id AND A.C1 = B.C1",
+    "SELECT A.id, B.name FROM Employee AS A INNER JOIN Department AS B ON A.dept_id = B.dept_id",
+    "select e.name, nvl(d.dname,'x') dn, case when e.sal>1000 then 'H' else 'L' end lvl from emp e inner join dept d on e.deptno=d.deptno where e.sal > 100 and d.loc = 'SEOUL' or e.x in (select 1 from dual) group by e.name order by e.name",
+    "select a /* block comment */ , b -- line comment\nfrom t where a = 1",
+    "-- 첫 줄 주석\nselect 1 from dual",
+    "select 이름, 나이 from 사원 where 부서 = '영업' and 비고 like '%테스트%'",
+    "select \"Mixed Case Col\", 'it''s' from \"My Table\"",
+    "insert into t (a, b, c) values (1, 'x', sysdate)",
+    "insert into t select a, b from s where c = 1",
+    "update t set a = 1, b = 'x' where c = 2 and d in (1, 2, 3)",
+    "delete from t where a between 1 and 10 and b is not null",
+    "select deptno, count(*), sum(sal) from emp group by deptno having count(*) > 1 order by 2 desc, 1",
+    "select distinct a from t1 union all select b from t2 minus select c from t3 intersect select d from t4",
+    "select * from a where exists (select 1 from b where b.id = a.id and b.x in (select x from c where c.y = (select max(y) from d)))",
+    "select row_number() over (partition by a order by b desc) rn, lag(c, 1) over (order by d) from t",
+    "SELECT\n    a,\n    b\nFROM\n    t\nWHERE a = 1",
+    "select a from t;\n/\nselect b from u;",
+    "begin\n  update t set a = 1 where b = 2;\n  commit;\nexception when others then rollback;\nend;",
+    "select substr(to_char(sysdate, 'YYYYMMDD'), 1, 6), decode(a, 1, 'one', 2, 'two', 'other') from dual",
+    "select a.very_long_column_name_one, a.very_long_column_name_two, a.very_long_column_name_three, a.very_long_column_name_four from some_really_long_table_name a",
+    "select * from t1, t2, t3 where t1.a = t2.a (+) and t2.b = t3.b",
+    "select a from t where x = :bind1 and y = ? and z = $1",
+    "select case when a = 1 then case when b = 2 then 'x' else 'y' end else 'z' end from t",
+    "SELECT a FROM t ORDER BY a, b, c",
+    "select count(distinct a) as cnt, avg(b) avg_b from t where c like 'a%' escape '\\'",
+    "select * from t where a in ('a', 'b') and not (b = 1 or c = 2)",
+    "merge into t using s on (t.id = s.id) when matched then update set t.a = s.a when not matched then insert (id, a) values (s.id, s.a)",
+    "select a\tfrom\tt\twhere\ta=1",
+    "   select   a  ,   b   from    t   ",
+    "select a from t where b = 'unterminated",
+    "select (((a))) from t"
+  ],
+  "presets": {
+    "default": {},
+    "leadingComma": {
+      "leadingComma": true
+    },
+    "lowerCase": {
+      "keywordCase": 2
+    },
+    "keepCase": {
+      "keywordCase": 0
+    },
+    "rightAlign": {
+      "keywordRightAlign": true
+    },
+    "indent2": {
+      "indentSize": 2
+    },
+    "alignAliases": {
+      "alignColumnAliases": true
+    },
+    "joinAfter": {
+      "joinStyle": 1
+    },
+    "joinAfterRight": {
+      "joinStyle": 1,
+      "keywordRightAlign": true
+    },
+    "orderGroupSingle": {
+      "orderGroupByMultiLine": false
+    },
+    "noOpSpace_trailingOp": {
+      "spaceAroundOperators": false,
+      "leadingOperator": false
+    },
+    "compact": {
+      "newlinePerColumn": false,
+      "upperCaseBuiltinFuncs": false,
+      "width": 40
+    }
+  }
+}
