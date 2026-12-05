@@ -8,6 +8,33 @@ Qt 기반 크로스플랫폼 DBMS 도구 UI 라이브러리.
 
 Qt를 잘 모르는 개발자도 간단한 API로 데이터베이스 관리 도구를 만들 수 있습니다.
 
+## 화면
+
+저장소에 포함된 샘플 애플리케이션(`samples/DBExplorerUI_Sample`)을 빌드해 실행한 화면입니다.
+스키마 트리 · 속성 그리드 · 도킹 패널 · 로그 · 터미널이 한 화면에 구성되어 있습니다.
+
+```bash
+cmake -S . -B build -DDBEXPLORERUI_BUILD_SAMPLES=ON \
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.11.1/msvc2022_64"
+cmake --build build --config Release --target DBExplorerUI_Sample
+```
+
+![SQL 에디터](docs/images/01-sql-editor.png)
+
+| | |
+|:--|:--|
+| ![데이터 그리드](docs/images/02-data-grid.png)<br>**데이터 그리드** — 정렬·필터, 가상화로 100만 건 처리 | ![차트](docs/images/03-chart.png)<br>**차트** — 7가지 타입, 이미지 내보내기 |
+| ![ER 다이어그램](docs/images/07-er-diagram.png)<br>**ER 다이어그램** — PK/FK 표기, 자동 배치, 미니맵 | ![Hex 뷰어](docs/images/05-hex-viewer.png)<br>**Hex 뷰어** — 오프셋·헥스·ASCII 3단 구성 |
+
+<details>
+<summary>JSON 뷰어 · 스키마 비교 화면 보기</summary>
+
+![JSON 뷰어](docs/images/04-json-viewer.png)
+
+![스키마 비교](docs/images/06-schema-diff.png)
+
+</details>
+
 ## 플랫폼 지원
 
 | 플랫폼 | 컴파일러 | 상태 |
