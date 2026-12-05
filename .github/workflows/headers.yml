@@ -1,0 +1,39 @@
+name: Headers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  self-containment:
+    name: Header self-containment (Qt6 / C++17)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt 6 (base)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qt6-base-dev
+          echo "Qt: $(pkg-config --modversion Qt6Widgets)"
+
+      - name: Every public header compiles standalone
+        run: |
+          set -u
+          QT=$(pkg-config --cflags Qt6Widgets Qt6Gui Qt6Core)
+          fail=0; total=0
+          for h in $(find include -name '*.h' | sort); do
+            # 같은 헤더를 두 번 포함해 include guard까지 함께 검증
+            printf '#include "%s"\n#include "%s"\nint main(void){return 0;}\n' "$h" "$h" > tu.cpp
+            total=$((total+1))
+            if g++ -std=c++17 -fPIC tu.cpp -I. -Iinclude $QT -Wall -Wextra -fsyntax-only 2> err.log; then
+              echo "  ok    $h"
+            else
+              echo "  FAIL  $h"; sed 's/^/          /' err.log | head -20; fail=1
+            fi
+          done
+          rm -f tu.cpp err.log
+          echo "---"; echo "검사한 헤더: $total"
+          exit $fail
